@@ -213,8 +213,10 @@ class CreteConnectActivity: AppCompatActivity()
 			return
 		done = true
 		Log.w(TAG, "$title: $detail")
-		CreteOS.notice(this, title, detail, warning = true) {}
-		finishQuietly()
+		// CreteOS's cover says why (its launch fails with this message)
+		CreteOS.reportSession(this, token, false, "$title. $detail")
+		finish()
+		overridePendingTransition(0, 0)
 	}
 
 	/** Ends CreteOS's launch: nothing streams */

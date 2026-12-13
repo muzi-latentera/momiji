@@ -47,11 +47,15 @@ object CreteOS
 			.onFailure { Log.w(TAG, "CreteOS did not get ${intent.action}", it) }
 	}
 
-	/** The launch's stream shows its first picture (running) or has closed (not running) */
-	fun reportSession(context: Context, token: String?, running: Boolean)
+	/**
+	 * The launch's stream shows its first picture (running) or has closed (not running). [error]: why it ended before
+	 * it streamed, shown on CreteOS's cover.
+	 */
+	fun reportSession(context: Context, token: String?, running: Boolean, error: String? = null)
 	{
 		token ?: return
-		send(context, Intent(ACTION_SESSION).putExtra("sessionToken", token).putExtra("running", running))
+		send(context, Intent(ACTION_SESSION).putExtra("sessionToken", token).putExtra("running", running)
+			.apply { if(error != null) putExtra("error", error) })
 	}
 
 	/** A step of finding, waking and connecting to the console, for CreteOS's launch cover */
