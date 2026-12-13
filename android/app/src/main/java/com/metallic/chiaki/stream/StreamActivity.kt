@@ -48,6 +48,9 @@ import com.metallic.chiaki.settings.SettingsActivity
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.addTo
 import java.util.Locale
+import com.metallic.chiaki.crete.CreteCover
+import com.metallic.chiaki.crete.CreteOS
+import com.metallic.chiaki.crete.CreteRemotePlayControl
 import kotlin.math.roundToInt
 
 private sealed class DialogContents
@@ -66,6 +69,8 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 		private const val HINT_LONG_MS = 4000L
 		private const val HINT_FADE_MS = 150L
 		const val EXTRA_CONNECT_INFO = "connect_info"
+		/** Built into CreteOS: a rest mode request outlives the stream that asked for it */
+		private var creteRestRequest: com.metallic.chiaki.session.RestModeRequest? = null
 		private const val HIDE_UI_TIMEOUT_MS = 2000L
 		private const val STATS_INTERVAL_MS = 1000L
 		private const val STREAM_CHECK_INTERVAL_MS = 10_000L
@@ -81,6 +86,79 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 	private lateinit var binding: ActivityStreamBinding
 
 	private val uiVisibilityHandler = Handler()
+
+	// Built into CreteOS (CreteOS.built): CreteOS started this stream, its cover is beneath until the first frame,
+	// and its launch is reported as running at that frame and as ended when the stream closes.
+	private val creteStart get() = CreteOS.built && intent.getBooleanExtra(CreteOS.EXTRA_KEEP, false)
+	private val creteToken get() = intent.getStringExtra(CreteOS.EXTRA_TOKEN)
+	private var creteCover: CreteCover? = null
+	private var creteRunningReported = false
+	private var creteEndReported = false
+	private val creteFirstFrameCheck = object: Runnable
+	{
+		override fun run()
+		{
+			if(isFinishing)
+				return
+			if((viewModel.session.stats()?.framesRendered ?: 0L) > 0L)
+				creteFirstFrame()
+			else
+				statsHandler.postDelayed(this, 100L)
+		}
+	}
+
+	private fun creteFirstFrame()
+	{
+		creteCover?.end()
+		if(!creteRunningReported)
+		{
+			creteRunningReported = true
+			CreteOS.reportSession(this, creteToken, true)
+		}
+	}
+
+	private fun creteReportEnded()
+	{
+		if(creteEndReported)
+			return
+		creteEndReported = true
+		CreteOS.reportSession(this, creteToken, false)
+	}
+
+	/** CreteOS's game menu where Momiji's stream menu would open (Momiji's when CreteOS cannot) */
+	private fun openMenu()
+	{
+		if(!creteStart)
+		{
+			showStreamMenu()
+			return
+		}
+		// The console must not see the combo held while the menu is open
+		viewModel.input.releaseAll()
+		CreteOS.requestMenu(this) { showStreamMenu() }
+	}
+
+	// For CreteOS's game menu (CreteRemotePlayControl)
+	internal val creteStatsVisible get() = binding.statsTextView.isVisible
+	internal fun creteSetStatsVisible(visible: Boolean) = setStatsVisible(visible)
+	internal val creteUpscaling get() = videoRenderer?.takeIf { it.upscalingAvailable }?.upscalingEnabled
+	internal fun creteSetUpscaling(enabled: Boolean) = setUpscalingEnabled(enabled)
+	internal fun cretePressPsButton() = pressPsButton()
+
+	/** CreteOS's game menu: the console goes to rest mode; the stream ends first, as the console takes one session */
+	internal fun creteRestMode()
+	{
+		val connectInfo = viewModel.session.connectInfo
+		val context = applicationContext
+		finish()
+		statsHandler.postDelayed({
+			creteRestRequest = com.metallic.chiaki.session.RestModeRequest(connectInfo) { success ->
+				creteRestRequest = null
+				CreteOS.notice(context, if(success) "The console is going to rest mode" else "The console did not go to rest mode",
+					if(success) null else "Use its power button or the PlayStation app.", warning = !success) {}
+			}
+		}, 1_500L)
+	}
 
 	override fun onCreate(savedInstanceState: Bundle?)
 	{
@@ -161,6 +239,15 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 
 // Setup video output based on debanding preference
 		setupVideoOutput()
+
+		if(CreteOS.built)
+		{
+			CreteRemotePlayControl.attach(this)
+			creteCover = CreteCover(this) { finish() }.also { it.begin(creteStart) }
+			// Played with a controller through CreteOS: Momiji's touch overlay stays away
+			if(creteStart)
+				binding.overlay.isVisible = false
+		}
 		
 		val prefs = Preferences(this)
 		if (prefs.touchscreenTouchpadEnabled) {
@@ -354,7 +441,7 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 			{ state ->
 				lastSecondScreenControllerState = state
 				updateCombinedTouchState()
-			}, this::showStreamMenu, this::dispatchKeyEvent)
+			}, this::openMenu, this::dispatchKeyEvent)
 		try
 		{
 			presentation.show()
@@ -415,7 +502,7 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 		if(binding.overlay.isVisible)
 			scheduleHideOverlay()
 		(getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(inputDeviceListener, null)
-		viewModel.input.menuComboCallback = { showStreamMenu() }
+		viewModel.input.menuComboCallback = { openMenu() }
 	}
 
 	private var wifiLock: WifiManager.WifiLock? = null
@@ -465,7 +552,8 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 		statsHandler.removeCallbacks(releasePsButtonRunnable)
 		releasePsButtonRunnable.run()
 		// Leaving the app ends the stream, as it always has. So does closing the small window.
-		if(!isChangingConfigurations)
+		// Built into CreteOS, CreteOS Home leaves it: the console session pauses and resumes when the player comes back.
+		if(!isChangingConfigurations && !creteStart)
 			finish()
 	}
 
@@ -476,8 +564,11 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 	 */
 	override fun finish()
 	{
-		if(isTaskRoot && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !isInPictureInPictureMode)
+		// Built into CreteOS there is no console list to go back to: CreteOS is behind
+		if(!creteStart && isTaskRoot && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !isInPictureInPictureMode)
 			showConsoles()
+		if(creteStart)
+			creteReportEnded()
 		super.finish()
 	}
 
@@ -507,7 +598,7 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 	}
 
 	/** Only a running stream goes into the small window, not connecting or an error */
-	private fun pictureInPictureWanted() = pictureInPictureSupported && Preferences(this).pictureInPicture
+	private fun pictureInPictureWanted() = !CreteOS.built && pictureInPictureSupported && Preferences(this).pictureInPicture
 			&& viewModel.session.state.value == StreamStateConnected
 
 	@RequiresApi(Build.VERSION_CODES.O)
@@ -755,6 +846,10 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 	override fun onDestroy()
 	{
 		super.onDestroy()
+		if(creteStart)
+			creteReportEnded()
+		creteCover?.release()
+		CreteRemotePlayControl.release(this)
 		rumble?.stop()
 		videoRenderer?.release()
 		controlsDisposable.dispose()
@@ -791,6 +886,9 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 
 	private fun showOverlay()
 	{
+		// Built into CreteOS, played with a controller: no touch overlay of Momiji's own
+		if(creteStart)
+			return
 		// Mouse cursor is only visible together with the overlay
 		binding.root.pointerIcon = null
 		binding.overlay.isVisible = true
@@ -1066,6 +1164,15 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 				PsnConnectStep.CONNECTING_CONSOLE -> R.string.psn_connect_connecting_console
 			})
 
+		if(state == StreamStateConnected && creteStart)
+		{
+			// CreteOS's menu opens with its own buttons; Momiji's hint about its menu combo would mislead
+			streamMenuHintShown = true
+			statsHandler.removeCallbacks(creteFirstFrameCheck)
+			statsHandler.post(creteFirstFrameCheck)
+		}
+		if(state is StreamStateQuit || state is StreamStateCreateError || state is StreamStatePsnError)
+			creteCover?.end() // Its explanation must be seen
 		if(state == StreamStateConnected && !streamMenuHintShown)
 		{
 			streamMenuHintShown = true
@@ -1237,15 +1344,18 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 
 	private fun adjustStreamViewAspect() = adjustSurfaceViewAspect()
 
-	override fun dispatchKeyEvent(event: KeyEvent) = viewModel.input.dispatchKeyEvent(event) || super.dispatchKeyEvent(event)
+	override fun dispatchKeyEvent(event: KeyEvent) = creteCover?.onKey(event) == true ||
+		viewModel.input.dispatchKeyEvent(event) || super.dispatchKeyEvent(event)
 	override fun onGenericMotionEvent(event: MotionEvent) = viewModel.input.onGenericMotionEvent(event) || super.onGenericMotionEvent(event)
 
 	// Clicks of a controller touchpad that Android made a mouse pointer must not reach the views
-	override fun dispatchTouchEvent(event: MotionEvent) =
+	override fun dispatchTouchEvent(event: MotionEvent) = creteCover?.blocksInput == true ||
 		viewModel.input.onControllerPointerEvent(event) || super.dispatchTouchEvent(event)
 
 	override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean
 	{
+		if(creteCover?.blocksInput == true)
+			return true
 		if(viewModel.input.onControllerPointerEvent(event))
 			return true
 		// Moving the mouse (e.g. in DeX) brings up the overlay, since there is no system UI swipe there

@@ -21,7 +21,7 @@ these screens by name. No launcher entry, home screen alias, tile, widget or TV 
     <application>
         <provider
             android:authorities="${applicationId}.momiji_fileprovider"
-            android:name="androidx.core.content.FileProvider"
+            android:name="com.metallic.chiaki.crete.MomijiFileProvider"
             android:process=":remoteplay"
             android:grantUriPermissions="true"
             android:exported="false">
@@ -88,5 +88,21 @@ these screens by name. No launcher entry, home screen alias, tile, widget or TV 
             android:exported="false"
             android:theme="@style/MageTheme"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
+        <!-- Play from CreteOS: finds, wakes and connects to the console behind CreteOS's cover (shows nothing). -->
+        <activity
+            android:name="com.metallic.chiaki.crete.CreteConnectActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:taskAffinity="io.latent.creteos.remoteplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.CreteRemotePlayConnect"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode" />
+
+        <!-- CreteOS's game menu reads and changes this stream's settings. -->
+        <service
+            android:name="com.metallic.chiaki.crete.CreteRemotePlayControlService"
+            android:process=":remoteplay"
+            android:exported="false" />
     </application>
 </manifest>

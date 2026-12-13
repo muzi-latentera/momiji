@@ -3,4 +3,14 @@
     <!-- The stream window. From Android 11 it starts see-through (values-v30), so CreteOS's cover shows until the
          first video frame. -->
     <style name="Theme.CreteRemotePlayStream" parent="MomijiStreamTheme" />
+    <!-- The connect step shows nothing: CreteOS's cover beneath says what is happening. -->
+    <style name="Theme.CreteRemotePlayConnect" parent="MomijiAppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
 </resources>
