@@ -30,6 +30,9 @@ class SettingsControllerFragment: PreferenceFragmentCompat(), TitleFragment
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?)
 	{
+		// Built into CreteOS, Momiji's settings are in a file of their own (momijiSharedPreferences)
+		if(com.metallic.chiaki.BuildConfig.CRETE_BUILD)
+			preferenceManager.sharedPreferencesName = "momiji"
 		preferenceScreen = preferenceManager.createPreferenceScreen(requireContext())
 		build()
 	}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The stream window. From Android 11 it starts see-through (values-v30), so CreteOS's cover shows until the
+         first video frame. -->
+    <style name="Theme.CreteRemotePlayStream" parent="MomijiStreamTheme" />
+</resources>

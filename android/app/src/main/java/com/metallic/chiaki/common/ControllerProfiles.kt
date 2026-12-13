@@ -84,7 +84,7 @@ class ControllerProfiles(context: Context)
 			.distinctBy { it.descriptor }
 	}
 
-	private val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
+	private val sharedPreferences = momijiSharedPreferences(context)
 
 	private fun mapping(descriptor: String?, button: Button): Int? =
 		sharedPreferences.getString(mappingKey(descriptor, button), null)?.toIntOrNull()

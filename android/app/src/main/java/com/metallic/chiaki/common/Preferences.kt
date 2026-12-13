@@ -8,6 +8,7 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
+import com.metallic.chiaki.BuildConfig
 import com.metallic.chiaki.R
 import com.metallic.chiaki.lib.Codec
 import com.metallic.chiaki.lib.ConnectVideoProfile
@@ -71,7 +72,7 @@ class Preferences(context: Context)
 		val codecAll = Codec.values()
 	}
 
-	internal val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
+	internal val sharedPreferences = momijiSharedPreferences(context)
 	private val sharedPreferenceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
 		when(key)
 		{
@@ -86,7 +87,8 @@ class Preferences(context: Context)
 	/**
 	 * TV boxes and other devices without a touchscreen, played with a controller on a big screen
 	 */
-	val isTv = !packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
+	// Built into CreteOS: a console played with a controller on glasses, a TV or a monitor
+	val isTv = BuildConfig.CRETE_BUILD || !packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
 			|| packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
 
 	private val resolutionDefault = if(isTv) Resolution.RES_1080P else Resolution.RES_720P
@@ -107,10 +109,12 @@ class Preferences(context: Context)
 	 */
 	val homeScreenKey get() = resources.getString(R.string.preferences_home_screen_key)
 	var homeScreen
-		get() = packageManager.getComponentEnabledSetting(homeActivity) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-		set(value) = packageManager.setComponentEnabledSetting(homeActivity,
+		// Built into CreteOS there is no home screen of Momiji's own: CreteOS is the home screen
+		get() = !BuildConfig.CRETE_BUILD &&
+			packageManager.getComponentEnabledSetting(homeActivity) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+		set(value) { if(!BuildConfig.CRETE_BUILD) packageManager.setComponentEnabledSetting(homeActivity,
 			if(value) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-			PackageManager.DONT_KILL_APP)
+			PackageManager.DONT_KILL_APP) }
 
 	val rumbleEnabledKey get() = resources.getString(R.string.preferences_rumble_enabled_key)
 	var rumbleEnabled
@@ -290,3 +294,11 @@ class Preferences(context: Context)
 		}
 	}
 }
+
+/**
+ * Momiji's settings. Built into CreteOS, Momiji keeps a file of its own: the app's default one is CreteOS's
+ * (and another process writes it).
+ */
+fun momijiSharedPreferences(context: Context): SharedPreferences =
+	if(BuildConfig.CRETE_BUILD) context.applicationContext.getSharedPreferences("momiji", Context.MODE_PRIVATE)
+	else PreferenceManager.getDefaultSharedPreferences(context)

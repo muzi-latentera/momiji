@@ -7,4 +7,6 @@ pluginManagement {
 }
 
 include ':app'
+// Momiji built into CreteOS (CreteOS includes this build and substitutes io.latent.creteos:momiji-engine)
+include ':engine'
 rootProject.name='Chiaki'

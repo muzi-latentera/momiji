@@ -62,7 +62,7 @@ object TvHomeChannel
 	@RequiresApi(Build.VERSION_CODES.O)
 	private fun channelId(context: Context): Long?
 	{
-		val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+		val preferences = com.metallic.chiaki.common.momijiSharedPreferences(context)
 		val stored = preferences.getLong(KEY_CHANNEL_ID, -1)
 		if(stored >= 0)
 		{

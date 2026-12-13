@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Momiji built into CreteOS. Everything runs in CreteOS's `:remoteplay` process and nothing is exported: CreteOS starts
+these screens by name. No launcher entry, home screen alias, tile, widget or TV row of Momiji's own.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
+    <application>
+        <provider
+            android:authorities="${applicationId}.momiji_fileprovider"
+            android:name="androidx.core.content.FileProvider"
+            android:process=":remoteplay"
+            android:grantUriPermissions="true"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/filepaths" />
+        </provider>
+
+        <!-- One-time setup, opened from CreteOS's settings: sign in to PSN, register the console. -->
+        <activity android:name="com.metallic.chiaki.main.MainActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:theme="@style/MomijiAppTheme"
+            android:taskAffinity="io.latent.creteos.remoteplay.setup"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
+
+        <activity
+            android:name="com.metallic.chiaki.stream.StreamActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:taskAffinity="io.latent.creteos.remoteplay"
+            android:autoRemoveFromRecents="true"
+            android:theme="@style/Theme.CreteRemotePlayStream"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="false"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode" />
+
+        <activity
+            android:name="com.metallic.chiaki.settings.SettingsActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:theme="@style/MomijiAppTheme" />
+
+        <activity
+            android:name="com.metallic.chiaki.regist.RegistActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:theme="@style/MageTheme"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.metallic.chiaki.regist.RegistExecuteActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:theme="@style/MageTheme"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
+
+        <activity
+            android:name="com.metallic.chiaki.regist.PsnSignInActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:theme="@style/MomijiAppTheme"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
+        <activity
+            android:name="com.metallic.chiaki.regist.PsnSignInReturnActivity"
+            android:process=":remoteplay"
+            android:theme="@style/MomijiAppTheme"
+            android:exported="false" />
+
+        <activity
+            android:name="com.metallic.chiaki.manualconsole.EditManualConsoleActivity"
+            android:process=":remoteplay"
+            android:exported="false"
+            android:theme="@style/MageTheme"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
+    </application>
+</manifest>

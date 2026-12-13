@@ -33,6 +33,8 @@ android {
         targetSdk 36
         versionCode 30
         versionName "1.1.8"
+        // Shared code also runs built into CreteOS (the engine module), where this is true
+        buildConfigField "boolean", "CRETE_BUILD", "false"
         externalNativeBuild {
             cmake {
                 // Reproducible builds: no build machine paths in the native code (e.g. from __FILE__),

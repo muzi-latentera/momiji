@@ -13,6 +13,8 @@ import com.metallic.chiaki.R
 import com.metallic.chiaki.common.Preferences
 import com.metallic.chiaki.common.RegisteredHost
 import com.metallic.chiaki.common.getDatabase
+import com.metallic.chiaki.common.momijiSharedPreferences
+import com.metallic.chiaki.BuildConfig
 import io.reactivex.schedulers.Schedulers
 import com.metallic.chiaki.main.MainActivity
 
@@ -51,7 +53,7 @@ object ConsoleShortcuts
 	/** The console played last, for the tile and the widget */
 	fun lastPlayed(context: Context): Console?
 	{
-		val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+		val preferences = momijiSharedPreferences(context)
 		if(!preferences.contains(KEY_LAST_MAC))
 			return null
 		return Console(preferences.getLong(KEY_LAST_MAC, 0),
@@ -62,11 +64,14 @@ object ConsoleShortcuts
 	/** Moves the console to the top of the shortcuts, and into the tile and the widget */
 	fun played(context: Context, console: Console)
 	{
-		PreferenceManager.getDefaultSharedPreferences(context).edit {
+		momijiSharedPreferences(context).edit {
 			putLong(KEY_LAST_MAC, console.mac)
 			putString(KEY_LAST_NAME, console.name)
 			putBoolean(KEY_LAST_PS5, console.ps5)
 		}
+		// Built into CreteOS: no shortcuts, tile, widget or TV row of Momiji's own (CreteOS launches the console)
+		if(BuildConfig.CRETE_BUILD)
+			return
 		try
 		{
 			ShortcutManagerCompat.pushDynamicShortcut(context, shortcut(context, console))
@@ -85,7 +90,7 @@ object ConsoleShortcuts
 				.subscribe({ update(context, it) }, { Log.w(TAG, "Reading the registered consoles failed", it) })
 	}
 
-	fun canPin(context: Context) = ShortcutManagerCompat.isRequestPinShortcutSupported(context)
+	fun canPin(context: Context) = !BuildConfig.CRETE_BUILD && ShortcutManagerCompat.isRequestPinShortcutSupported(context)
 
 	/** Asks the launcher to add the console to the home screen */
 	fun pin(context: Context, console: Console) = ShortcutManagerCompat.requestPinShortcut(context, shortcut(context, console), null)
@@ -96,6 +101,8 @@ object ConsoleShortcuts
 	 */
 	fun update(context: Context, registeredHosts: List<RegisteredHost>)
 	{
+		if(BuildConfig.CRETE_BUILD)
+			return
 		val consoles = registeredHosts.sortedByDescending { it.id }.distinctBy { it.serverMac }.map { console(context, it, null) }
 		val byId = consoles.associateBy { id(it.mac) }
 		val last = lastPlayed(context)
@@ -104,13 +111,13 @@ object ConsoleShortcuts
 		if(last != null && lastNow != null && lastNow.name != last.name)
 		{
 			// Renamed: the tile and the widget show the new name
-			PreferenceManager.getDefaultSharedPreferences(context).edit { putString(KEY_LAST_NAME, lastNow.name) }
+			momijiSharedPreferences(context).edit { putString(KEY_LAST_NAME, lastNow.name) }
 			PlayWidgetProvider.update(context)
 			PlayTileService.requestUpdate(context)
 		}
 		if(last != null && lastNow == null)
 		{
-			PreferenceManager.getDefaultSharedPreferences(context).edit {
+			momijiSharedPreferences(context).edit {
 				remove(KEY_LAST_MAC)
 				remove(KEY_LAST_NAME)
 				remove(KEY_LAST_PS5)

@@ -10,7 +10,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.regex.Pattern
 
-val fileProviderAuthority = "${BuildConfig.APPLICATION_ID}.fileprovider"
+// Built into CreteOS, the app has a provider of its own under the usual name
+val fileProviderAuthority = "${BuildConfig.APPLICATION_ID}." + (if(BuildConfig.CRETE_BUILD) "momiji_fileprovider" else "fileprovider")
 private const val baseDirName = "session_logs" // must be in sync with filepaths.xml
 private val dateFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS", Locale.US)
 private const val filePrefix = "chiaki_session_"
