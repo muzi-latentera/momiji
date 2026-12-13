@@ -32,7 +32,7 @@
     <string name="stream_stats_upscaling_not_needed">Super resolution not needed: the screen isn\'t bigger than the stream</string>
     <string name="stream_stats_upscaling_unsupported">Super resolution doesn\'t work on this device</string>
     <string name="stream_stats_network">%1$.1f Mbit/s · %2$.1f%% lost · ping %3$.0f ms when connecting</string>
-    <string name="stream_stats_decode">Decoding %1$.1f ms, at most %2$.1f ms</string>
+    <string name="momiji_stream_stats_decode">Decoding %1$.1f ms, at most %2$.1f ms</string>
     <string name="stream_stats_timing">Frames up to %1$.0f ms apart · audio buffer %2$.0f ms</string>
     <string name="stream_stats_thermal">Phone temperature: %1$s</string>
     <string-array name="stream_stats_thermal_levels">
@@ -55,10 +55,10 @@
     <string name="display_host_state_ready">Ready</string>
     <string name="display_host_state_standby">Rest mode</string>
     <string name="display_host_state_manual">Added manually</string>
-    <string name="action_play">Play</string>
+    <string name="momiji_action_play">Play</string>
     <string name="action_wakeup_play">Wake up &amp; play</string>
     <string name="action_register_short">Register</string>
-    <string name="action_back">Back</string>
+    <string name="momiji_action_back">Back</string>
     <string name="action_more">More options</string>
     <string name="action_register">Register a console</string>
     <string name="action_register_summary">Link a PS4 or PS5 with the PIN from its Remote Play settings</string>
@@ -335,7 +335,7 @@
     <string name="rest_mode_failed">Couldn\'t put %s in rest mode. Make sure it\'s on and on the same network as this device.</string>
     <string name="action_register_again">Change PSN account</string>
     <string name="action_remove_registration">Remove registration</string>
-    <string name="action_remove">Remove</string>
+    <string name="momiji_action_remove">Remove</string>
     <string name="alert_title_remove_registration">Remove the registration of %s?</string>
     <string name="alert_message_remove_registration">To play on it again, you\'ll have to register it again with a new code from the console.</string>
     <string name="alert_message_delete_manual_host">Are you sure you want to delete the console entry for %s?</string>
@@ -351,7 +351,7 @@
     <string name="second_screen_share" translatable="false">Share</string>
     <string name="second_screen_ps" translatable="false">PS</string>
     <string name="second_screen_options" translatable="false">Options</string>
-    <string name="action_save">Save</string>
+    <string name="momiji_action_save">Save</string>
     <string name="rename_console_title">Rename console</string>
     <string name="rename_console_hint">Name in Momiji and its shortcuts</string>
     <string name="rename_console_reset">Use %s</string>

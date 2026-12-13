@@ -10,9 +10,9 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:layout_constraintTop_toTopOf="parent"
-        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIcon="@drawable/momiji_ic_arrow_back"
         app:navigationIconTint="?attr/colorOnSurface"
-        app:navigationContentDescription="@string/action_back">
+        app:navigationContentDescription="@string/momiji_action_back">
         <TextView
             android:id="@+id/titleTextView"
             android:layout_width="wrap_content"

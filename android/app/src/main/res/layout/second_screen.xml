@@ -73,6 +73,6 @@
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:contentDescription="@string/second_screen_menu"
-            app:icon="@drawable/ic_more_vert" />
+            app:icon="@drawable/momiji_ic_more_vert" />
     </LinearLayout>
 </LinearLayout>

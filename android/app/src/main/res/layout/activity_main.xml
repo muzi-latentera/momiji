@@ -128,6 +128,6 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:text="@string/action_add_console"
-        app:icon="@drawable/ic_add" />
+        app:icon="@drawable/momiji_ic_add" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

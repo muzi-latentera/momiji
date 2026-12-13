@@ -32,7 +32,7 @@
     <string name="stream_stats_upscaling_not_needed">Super resolution not needed: the screen isn\'t bigger than the stream</string>
     <string name="stream_stats_upscaling_unsupported">Super resolution doesn\'t work on this device</string>
     <string name="stream_stats_network">%1$.1f Mbit/s · %2$.1f%% lost · ping %3$.0f ms when connecting</string>
-    <string name="stream_stats_decode">Decoding %1$.1f ms, at most %2$.1f ms</string>
+    <string name="momiji_stream_stats_decode">Decoding %1$.1f ms, at most %2$.1f ms</string>
     <string name="stream_stats_timing">Frames up to %1$.0f ms apart · audio buffer %2$.0f ms</string>
     <string name="stream_stats_thermal">Phone temperature: %1$s</string>
     <string-array name="stream_stats_thermal_levels">
@@ -54,10 +54,10 @@
     <string name="display_host_state_ready">جاهز</string>
     <string name="display_host_state_standby">وضع الراحة</string>
     <string name="display_host_state_manual">مُضاف يدويًا</string>
-    <string name="action_play">العب</string>
+    <string name="momiji_action_play">العب</string>
     <string name="action_wakeup_play">تشغيل واللعب</string>
     <string name="action_register_short">تسجيل</string>
-    <string name="action_back">رجوع</string>
+    <string name="momiji_action_back">رجوع</string>
     <string name="action_more">خيارات أخرى</string>
     <string name="action_register">تسجيل جهاز ألعاب</string>
     <string name="action_register_summary">اربط جهاز PS4 أو PS5 برمز PIN من إعدادات اللعب عن بُعد فيه</string>
@@ -320,7 +320,7 @@
     <string name="rest_mode_failed">تعذّر تحويل %s إلى وضع الراحة. تأكد من أنه يعمل وعلى الشبكة نفسها التي عليها هذا الجهاز.</string>
     <string name="action_register_again">تغيير حساب PSN</string>
     <string name="action_remove_registration">إزالة التسجيل</string>
-    <string name="action_remove">إزالة</string>
+    <string name="momiji_action_remove">إزالة</string>
     <string name="alert_title_remove_registration">هل تريد إزالة تسجيل %s؟</string>
     <string name="alert_message_remove_registration">للعب عليه مجددًا، ستحتاج إلى تسجيله من جديد برمز جديد من جهاز الألعاب.</string>
     <string name="alert_message_delete_manual_host">هل تريد بالتأكيد حذف جهاز الألعاب %s من القائمة؟</string>
@@ -332,7 +332,7 @@
     <string name="preferences_second_screen_summary">في الأجهزة المحمولة ذات الشاشتين مثل AYN Thor، تظهر لوحة اللمس وأزرار PS و Create و Options على الشاشة الثانية أثناء اللعب</string>
     <string name="second_screen_touchpad">لوحة اللمس</string>
     <string name="second_screen_menu">قائمة البث</string>
-    <string name="action_save">حفظ</string>
+    <string name="momiji_action_save">حفظ</string>
     <string name="rename_console_title">إعادة تسمية جهاز الألعاب</string>
     <string name="rename_console_hint">الاسم في Momiji واختصاراته</string>
     <string name="rename_console_reset">استخدام %s</string>

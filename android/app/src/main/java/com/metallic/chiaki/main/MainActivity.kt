@@ -582,7 +582,7 @@ class MainActivity : AppCompatActivity()
 		val builder = MaterialAlertDialogBuilder(this)
 			.setTitle(R.string.rename_console_title)
 			.setView(container)
-			.setPositiveButton(R.string.action_save) { _, _ -> save(input.text?.toString()) }
+			.setPositiveButton(R.string.momiji_action_save) { _, _ -> save(input.text?.toString()) }
 			.setNegativeButton(android.R.string.cancel, null)
 		if(current != null)
 			builder.setNeutralButton(getString(R.string.rename_console_reset, ownName)) { _, _ -> save(null) }

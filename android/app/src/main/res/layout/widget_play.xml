@@ -3,7 +3,7 @@
     android:id="@+id/widgetRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_background"
+    android:background="@drawable/momiji_widget_background"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="12dp"
@@ -56,7 +56,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@drawable/widget_play_background"
-        android:contentDescription="@string/action_play"
+        android:contentDescription="@string/momiji_action_play"
         android:padding="8dp"
         android:src="@drawable/ic_widget_play" />
 </LinearLayout>

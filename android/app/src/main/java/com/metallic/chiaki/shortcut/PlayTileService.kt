@@ -41,7 +41,7 @@ class PlayTileService: TileService()
 		val console = ConsoleShortcuts.lastPlayed(this)
 		tile.label = console?.name ?: getString(R.string.app_name)
 		if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-			tile.subtitle = getString(if(console != null) R.string.action_play else R.string.tile_open)
+			tile.subtitle = getString(if(console != null) R.string.momiji_action_play else R.string.tile_open)
 		tile.contentDescription = console?.let { getString(R.string.shortcut_play_console, it.name) } ?: getString(R.string.app_name)
 		tile.icon = Icon.createWithResource(this, R.drawable.ic_tile)
 		// It starts something rather than turning something on

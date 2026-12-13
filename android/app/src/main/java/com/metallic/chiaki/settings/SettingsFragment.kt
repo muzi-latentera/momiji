@@ -129,7 +129,7 @@ class SettingsFragment: PreferenceFragmentCompat(), TitleFragment
 
 		val preferences = viewModel.preferences
 		preferenceManager.preferenceDataStore = DataStore(preferences)
-		setPreferencesFromResource(R.xml.preferences, rootKey)
+		setPreferencesFromResource(R.xml.momiji_preferences, rootKey)
 
 		preferenceScreen.findPreference<Preference>(getString(R.string.preferences_home_screen_key))?.setOnPreferenceChangeListener { _, enabled ->
 			// Let the user pick Chiaki as the home screen, now that it is offered as one

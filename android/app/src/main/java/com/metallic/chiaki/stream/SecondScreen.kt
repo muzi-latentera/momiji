@@ -93,7 +93,7 @@ class SecondScreenPresentation(
 	private val stateCallback: (ControllerState) -> Unit,
 	private val menuCallback: () -> Unit,
 	private val keyCallback: (KeyEvent) -> Boolean
-): Presentation(context, display, R.style.AppTheme)
+): Presentation(context, display, R.style.MomijiAppTheme)
 {
 	private val disposable = CompositeDisposable()
 	private var touchpadState = ControllerState()

@@ -7,7 +7,7 @@
     </item>
     <item
         android:id="@+id/add"
-        android:drawable="@drawable/ic_add">
+        android:drawable="@drawable/momiji_ic_add">
     </item>
 
     <transition

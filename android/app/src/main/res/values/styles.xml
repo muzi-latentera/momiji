@@ -1,5 +1,5 @@
 <resources>
-    <style name="AppTheme" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="MomijiAppTheme" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/md_primary</item>
         <item name="colorOnPrimary">@color/md_on_primary</item>
         <item name="colorPrimaryContainer">@color/md_primary_container</item>
@@ -39,10 +39,10 @@
         <item name="android:windowActivityTransitions">true</item>
     </style>
 
-    <style name="AppTheme.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+    <style name="MomijiAppTheme.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar" />
 
     <!-- Registration and manual console screens -->
-    <style name="MageTheme" parent="AppTheme">
+    <style name="MageTheme" parent="MomijiAppTheme">
         <item name="textInputStyle">@style/MageTheme.TextInputStyle</item>
         <item name="textAppearanceHeadline1">@style/MageTheme.TextAppearanceHeadline1</item>
     </style>
@@ -61,7 +61,7 @@
 
     <style name="MageTheme.Button" parent="Widget.Material3.Button" />
 
-    <style name="StreamTheme" parent="AppTheme">
+    <style name="MomijiStreamTheme" parent="MomijiAppTheme">
         <item name="android:windowBackground">@color/stream_background</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>

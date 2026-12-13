@@ -17,7 +17,7 @@ fun showRemoveRegistrationDialog(context: Context, name: String, keep: () -> Uni
 	MaterialAlertDialogBuilder(context)
 		.setTitle(context.getString(R.string.alert_title_remove_registration, name))
 		.setMessage(R.string.alert_message_remove_registration)
-		.setPositiveButton(R.string.action_remove) { _, _ ->
+		.setPositiveButton(R.string.momiji_action_remove) { _, _ ->
 			removed = true
 			remove()
 		}

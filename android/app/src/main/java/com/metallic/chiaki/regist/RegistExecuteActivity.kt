@@ -90,7 +90,7 @@ class RegistExecuteActivity: AppCompatActivity()
 						R.string.regist_success_info)
 					binding.primaryButton.isVisible = true
 					binding.primaryButton.setText(R.string.action_start_playing)
-					binding.primaryButton.setIconResource(R.drawable.ic_play)
+					binding.primaryButton.setIconResource(R.drawable.momiji_ic_play)
 					binding.primaryButton.setOnClickListener { backToConsoles(connect = true) }
 					binding.secondaryButton.isVisible = true
 					binding.secondaryButton.setText(R.string.action_done)

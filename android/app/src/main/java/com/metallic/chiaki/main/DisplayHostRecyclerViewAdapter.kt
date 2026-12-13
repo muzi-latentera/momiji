@@ -102,7 +102,7 @@ class DisplayHostRecyclerViewAdapter(
 			{
 				!host.isRegistered && host !is PsnDisplayHost -> R.string.action_register_short to R.drawable.ic_link
 				state == DiscoveryHost.State.STANDBY -> R.string.action_wakeup_play to R.drawable.ic_power
-				else -> R.string.action_play to R.drawable.ic_play
+				else -> R.string.momiji_action_play to R.drawable.momiji_ic_play
 			}
 			it.primaryActionButton.setText(actionText)
 			it.primaryActionButton.setIconResource(actionIcon)

@@ -645,7 +645,7 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 				format(R.string.stream_stats_video, profile.width, profile.height, fps),
 			upscalingStats(),
 			format(R.string.stream_stats_network, stats.bitrateMbps, stats.packetLoss * 100f, stats.pingMs),
-			format(R.string.stream_stats_decode, stats.decodeMsAverage, stats.decodeMsMax),
+			format(R.string.momiji_stream_stats_decode, stats.decodeMsAverage, stats.decodeMsMax),
 			format(R.string.stream_stats_timing, stats.frameGapMsMax, stats.audioBufferMs),
 			thermalStatus()?.let { format(R.string.stream_stats_thermal, thermalStatusText(it)) }
 		).joinToString("\n")

@@ -30,7 +30,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme"
+        android:theme="@style/MomijiAppTheme"
         android:resizeableActivity="true"
         tools:ignore="GoogleAppIndexingWarning">
 
@@ -81,7 +81,7 @@
             android:name=".stream.StreamActivity"
             android:taskAffinity=".stream"
             android:autoRemoveFromRecents="true"
-            android:theme="@style/StreamTheme"
+            android:theme="@style/MomijiStreamTheme"
             android:resizeableActivity="true"
             android:supportsPictureInPicture="true"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode">

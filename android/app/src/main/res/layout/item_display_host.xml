@@ -113,7 +113,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/menuButton"
             app:layout_constraintBottom_toBottomOf="parent"
-            tools:icon="@drawable/ic_play"
+            tools:icon="@drawable/momiji_ic_play"
             tools:text="Play" />
 
         <com.google.android.material.button.MaterialButton
@@ -127,7 +127,7 @@
             app:strokeWidth="3dp"
             android:nextFocusLeft="@id/card"
             android:contentDescription="@string/action_more"
-            app:icon="@drawable/ic_more_vert"
+            app:icon="@drawable/momiji_ic_more_vert"
             app:layout_constraintTop_toTopOf="@id/primaryActionButton"
             app:layout_constraintBottom_toBottomOf="@id/primaryActionButton"
             app:layout_constraintEnd_toEndOf="parent" />
